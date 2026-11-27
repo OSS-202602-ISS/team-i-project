@@ -1,73 +1,50 @@
-# Project Plan
+1. Project plan
+Our project compares two Python libraries, Tabulate and PrettyTable, for displaying the same movie data in different table styles.
 
-Required deliverable, written in Chapter 11 and updated as things change.
-Keep it to this one page.
+We will read movie information from a CSV file and display movies with a rating of 8 or higher using both libraries.
 
-In Chapter 11, copy your team's `[Team plan]` issue (in `practice-pr`) into
-this file:
+Selected track: Track A only
+Instructor approval: Required
 
-| `[Team plan]` issue | This file |
-|---|---|
-| Topic | 1. The tool - One sentence |
-| Track | 1. The tool - Track |
-| Input / Process / Output | 2. Scope |
-| Libraries (whitelist only) | 3. Open source we plan to use |
-| Roles | 4. Team and roles |
+2. Tool scope
+Input
 
-## 1. The tool
+movies.csv
+Movie title
+Movie year
+Movie rating
+Processing steps
 
-- **Name**: \<project name\>
-- **One sentence**: \<what it does, for whom\>
-- **Category**: design / development / management / operations automation / data processing / security
-- **Track**: A only / A + B (keep one)
-  - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
-  - B = challenge, optional: Track A plus one extension of your own tool
+Read the CSV file using Pandas.
+Select movies with a rating of 8 or higher.
+Use Tabulate to print the selected movies in one table style.
+Use PrettyTable to print the same movies in another table style.
+Output
 
-## 2. Scope - input, one processing step, output
+Two tables displayed on the screen.
+The first table is created using Tabulate.
+The second table is created using PrettyTable.
+Both tables display the same movie information.
+3. Open-source libraries
+We will use libraries from the approved whitelist only.
 
-| | Our project |
-|---|---|
-| **Input** | \<file, values, or API response - be specific\> |
-| **Processing step** | \<the one decision or calculation the tool makes\> |
-| **Output** | \<terminal table / Excel file / log file - what the user sees\> |
-
-**Definition of done**: one run command, one input, one output result.
-Anything beyond that is track B, not the baseline.
-
-## 3. Open source we plan to use
-
-| Library | Why we need it | On the whitelist? |
-|---|---|---|
-| \<library\> | \<reason\> | yes / ask instructor |
-
-One row for each library. For example: `| pandas | reads servers.csv | yes |`
-
-Libraries not covered in class have a recipe card - read it before you add one.
-
-## 4. Team and roles
-
-Write GitHub usernames (for example @gildong-hong). In a team of two or three,
-one person can take two roles. Roles can rotate later. If roles change, update
-this table.
-
-| Role | Who |
-|---|---|
-| PM | |
-| Developer | |
-| Documentation | |
-| Reviewer | |
-
-## 5. Schedule
-
-| Chapter | What we finish |
-|---|---|
-| 11 | Repository set up, plan written, 3 issues opened, first feature branch |
-| 12 | Core feature works end to end (the two blanks are filled) |
-| 13 | Peer review, error handling, documentation complete, tests pass |
-| Final submission | Final tag, "My contribution" written, peer evaluation done |
-
-## 6. Risks
-
-| What could go wrong | What we will do about it |
-|---|---|
-| \<e.g. our input file has empty cells or extra columns\> | \<e.g. shrink to one column and validate it\> |
+Pandas: To read and process the CSV file.
+Tabulate: To display movie information in a formatted table.
+PrettyTable: To display the same movie information in another table style.
+4. Team and roles
+Project Manager (PM): @pabitatamangbal002-eng
+Developer: @sabita2003
+Documentation: @brindatmg37-lang
+Reviewer: @brindatmg37-lang
+5. Schedule
+Planning: Decide the project topic, selected track, libraries, and team roles.
+Development: Read the movie CSV file and create the two table outputs.
+Testing: Check that both tables show the same movies with ratings of 8 or higher.
+Documentation: Explain the project, libraries, input, processing, and output.
+Review: Review the code and documentation before submission.
+6. Risks
+The CSV file may be missing or have an incorrect format.
+The required Python libraries may not be installed.
+The two table libraries may display the information differently.
+The filtering process may select movies with incorrect ratings.
+We will check the CSV file, install the approved libraries, and test both outputs to reduce these risks.
