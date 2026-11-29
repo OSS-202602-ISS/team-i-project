@@ -20,7 +20,8 @@ import yaml
 from loguru import logger
 from rich.console import Console
 from rich.table import Table
-
+from tabulate import tabulate
+from prettytable import PrettyTable
 console = Console()
 
 
@@ -41,14 +42,24 @@ def read_records(path: str | Path) -> list[dict]:
 
 
 def render_table(records: list[dict], title: str) -> None:
-    """Print the records as a table in the terminal."""
-    table = Table(title=title)
-    table.add_column("Name")
-    table.add_column("Score", justify="right")
-    for record in records:
-        table.add_row(str(record["name"]), str(record["score"]))
-    console.print(table)
+    """Print the same movie data using Tabulate and PrettyTable."""
+    headers = ["Title", "Year", "Rating"]
+    rows = [
+        [record["title"], record["year"], record["rating"]]
+        for record in records
+    ]
 
+    print("\n" + title + " - Tabulate")
+    print(tabulate(rows, headers=headers, tablefmt="grid"))
+
+    print("\n" + title + " - PrettyTable")
+    table = PrettyTable()
+    table.field_names = headers
+
+    for row in rows:
+        table.add_row(row)
+
+    print(table)
 
 def save_excel(records: list[dict], path: str | Path) -> None:
     """Save the records as an .xlsx file next to your project."""

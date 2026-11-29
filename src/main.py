@@ -22,7 +22,7 @@ from src import io_utils, process
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Course project tool (template)")
-    parser.add_argument("--input", default="data/sample_input.csv", help="input CSV file")
+    parser.add_argument("--input", default="data/movies.csv", help="input CSV file")
     parser.add_argument("--config", default="config.yaml", help="YAML config file")
     parser.add_argument("--excel", default="", help="optional .xlsx output path")
     return parser.parse_args(argv)
@@ -53,8 +53,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"{summary['count']} record(s) kept - "
         f"average {summary['average']}, "
-        f"highest {process.format_label(str(summary['highest']['name'])) if summary['highest'] else 'n/a'}"
-    )
+        f"highest {process.format_label(str(summary['highest'].get('title', summary['highest'].get('name')))) if summary['highest'] else 'n/a'}"
+  )
 
     if args.excel:
         io_utils.save_excel(kept, args.excel)
