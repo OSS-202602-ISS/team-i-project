@@ -46,7 +46,7 @@ def filter_records(records: list[dict], min_score: int) -> list[dict]:
         * `tests/test_process.py` already checks this function - run
           `python -m pytest` and make the failing test pass.
     """
-    raise NotImplementedError(
+       return [record for record in records if record["score"] >= min_score]
         "filter_records() is blank 1 of 2 - implement it in src/process.py"
     )
 
