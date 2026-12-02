@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         f"{summary['count']} record(s) kept - "
         f"average {summary['average']}, "
         f"highest {process.format_label(str(summary['highest'].get('title', summary['highest'].get('name')))) if summary['highest'] else 'n/a'}"
-  )
+    )
 
     if args.excel:
         io_utils.save_excel(kept, args.excel)

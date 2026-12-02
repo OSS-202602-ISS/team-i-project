@@ -1,36 +1,91 @@
-# Execution Results / Manual Test Table
-
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
-
-## How to run
-
-```bash
-python -m src.main --input <your input file> --config config.yaml
+Execution Results / Manual Test Table
+How to run
+python -m src.main
 python -m pytest
-```
+Manual test table
+#
 
-## Manual test table
+Case
 
-| # | Case | Command / input | Expected | What actually happened | Pass? |
-|---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | \<your own case\> | | | | ☐ |
+Command / input
 
-## Automated tests
+Expected
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+What actually happened
 
-## Known limitations
+Pass?
 
-Being honest here scores better than pretending. One line each.
+1
 
-- \<e.g. only reads UTF-8 CSV files\>
+Normal input
+
+python -m src.main
+
+Display movies rated 8 or higher in two table formats
+
+Read 7 movies and displayed 5 qualifying movies using Tabulate and PrettyTable. Summary showed 5 records kept, average 9.0, and highest-rated movie The Shawshank Redemption.
+
+Yes
+
+2
+Empty input file
+python -m src.main --input data/empty.csv
+Clear message, no crash
+Program handled the empty CSV file without crashing. Both tables were empty. 
+Summary showed 0 records, average 0.0, highest n/a.
+Yes
+
+3
+
+Missing input file
+
+Not tested yet
+
+Clear message naming the file
+
+Not tested yet
+
+Not tested
+
+4
+
+Threshold keeps nothing
+
+Not tested yet
+
+Empty result, count 0, no crash
+
+Not tested yet
+
+Not tested
+
+5
+
+Excel output
+
+Not tested yet
+
+Excel file is created successfully
+
+Not tested yet
+
+Not tested
+
+6
+
+Automated tests
+
+python -m pytest
+
+All tests pass
+
+3 passed
+
+Yes
+
+Automated test result
+3 passed
+Known limitations
+The project currently uses the sample movie data in data/movies.csv.
+The program filters movies using a rating threshold from config.yaml.
+Missing input and Excel output still need additional testing.

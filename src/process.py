@@ -31,7 +31,6 @@ def format_label(name: str) -> str:
 
 def filter_records(records: list[dict], min_score: int) -> list[dict]:
     """Keep records whose rating or score is at least min_score."""
-
     return [
         record for record in records
         if record.get("rating", record.get("score", 0)) >= min_score
@@ -56,8 +55,8 @@ def summarize(records: list[dict]) -> dict:
           error.
         * `max(records, key=...)` and `sum(...) / len(...)` are all you need.
     """
-    if not records:
-         return {"count": 0, "highest": None, "average": 0.0}
+    if not records: 
+        return {"count": 0, "highest": None, "average": 0.0}
 
     count = len(records)
 
@@ -73,6 +72,6 @@ def summarize(records: list[dict]) -> dict:
         "count": count,
         "highest": highest,
         "average": average
-   }
+    }
 
 
