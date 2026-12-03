@@ -77,8 +77,7 @@ def summarize(records: list[dict]) -> dict:
         }
 
     highest = max(records, key=lambda record: record["score"])
-    average = sum(record["score"] for record in records) / len(records)
-
+    average = round(sum(record["score"] for record in records) / len(records), 1)
     return {
         "count": len(records),
         "highest": highest,
