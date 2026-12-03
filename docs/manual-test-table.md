@@ -23,14 +23,13 @@ python -m pytest
 | 6 | \<your own case\> | | | | ☐ |
 
 ## Automated tests
+No automated test results recorded yet. Local test execution was not completed.
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+
+
 
 ## Known limitations
+- Automated tests have not been verified locally.
+- Manual test cases have not yet been executed and recorded.
+- The tool is designed for the course project dataset.
 
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
