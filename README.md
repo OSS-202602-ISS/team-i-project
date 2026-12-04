@@ -136,3 +136,13 @@ the install command, a short example and the one common error for each library.
 - [ ] 3+ issues, 3+ team pull requests, 1+ pull request per person
 - [ ] 1+ round of peer review among teammates
 - [ ] `python -m pytest` passes
+
+- [ ] ---
+
+## Known limitations
+
+- The tool currently supports CSV input files.
+- Input files must follow the expected column format.
+- Records without a valid score may cause processing errors.
+- Excel output depends on the required Python packages being installed.
+- The tool is designed for the course project dataset and may need changes for other data formats.
