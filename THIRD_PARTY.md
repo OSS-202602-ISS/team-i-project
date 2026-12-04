@@ -1,31 +1,90 @@
-# Third-Party Open Source Used
+Third-Party Open Source Used
+This project uses the following open-source libraries.
 
-Required deliverable. List **every** library your tool depends on, with the
-license it is distributed under and what you use it for. The rows below cover
-what the template itself imports - add, remove and edit as your project changes.
+Library
 
-| Library | Version | License | What we use it for |
-|---|---|---|---|
-| pandas | 3.0.5 | BSD-3-Clause | Reading the input CSV into records |
-| PyYAML | 6.0.3 | MIT | Reading `config.yaml` |
-| rich | 15.0.0 | MIT | Printing the result table in the terminal |
-| openpyxl | 3.1.5 | MIT | Writing the Excel output file (through pandas) |
-| loguru | 0.7.3 | MIT | Logging what the tool did |
-| python-dotenv | 1.2.3 | BSD-3-Clause | Keeping secrets out of the code |
-| pytest | 9.1.1 | MIT | Automated tests |
-| \<add yours\> | | | |
+Version
 
-## What each license asks of you
+License
 
-- **MIT / BSD-3-Clause** (every library above): keep the copyright notice and the
-  license text with any copy you distribute. That is the whole obligation - it is
-  why the course whitelist only contains permissive licenses.
-- If you add a library under a **copyleft** license (GPL, AGPL), stop and ask the
-  instructor first - it changes the license your own project can use.
+What we use it for
 
-## How to check a library's license in 30 seconds
+pandas
 
-1. Find the repository from the library's PyPI page: Project links -> Source (it may not be on GitHub).
-2. If the About box on the right shows a license name, use it.
-3. If it says "Other", or the repository is not on GitHub, open the `LICENSE` file and use the license name from its first lines.
-4. If you cannot find any license at all, do not use the library - ask the instructor.
+3.0.5
+
+BSD-3-Clause
+
+Reading movie information from the CSV file
+
+PyYAML
+
+6.0.3
+
+MIT
+
+Reading project settings from config.yaml
+
+rich
+
+15.0.0
+
+MIT
+
+Included in the course template
+
+openpyxl
+
+3.1.5
+
+MIT
+
+Supporting Excel file output
+
+loguru
+
+0.7.3
+
+MIT
+
+Logging project activities
+
+python-dotenv
+
+1.2.3
+
+BSD-3-Clause
+
+Supporting environment variables
+
+pytest
+
+9.1.1
+
+MIT
+
+Running automated tests
+
+tabulate
+
+0.10.0
+
+MIT
+
+Displaying movie information in a formatted table
+
+prettytable
+
+3.19.0
+
+BSD-3-Clause
+
+Displaying the same movie information in another table format
+
+License information
+MIT License: Keep the copyright notice and license text when distributing copies.
+BSD-3-Clause License: Keep the copyright notice, license conditions, and disclaimer when distributing copies.
+All listed libraries use permissive open-source licenses.
+
+Purpose of the libraries
+Pandas reads the movie CSV file. Tabulate and PrettyTable display the filtered movie results in two different table styles. PyYAML reads the configuration file, and pytest checks the project functions.

@@ -30,26 +30,11 @@ def format_label(name: str) -> str:
 
 
 def filter_records(records: list[dict], min_score: int) -> list[dict]:
-    """TODO (blank 1 of 2) - keep only the records worth reporting.
-
-    Args:
-        records:   a list of dictionaries, one per input row, e.g.
-                   [{"name": "disk", "score": 92}, {"name": "memory", "score": 41}]
-        min_score: the threshold that comes from config.yaml
-
-    Returns:
-        A new list containing only the records whose "score" is greater than or
-        equal to `min_score`. The original list must not be modified.
-
-    Hints:
-        * A list comprehension is enough: [r for r in records if ...]
-        * `tests/test_process.py` already checks this function - run
-          `python -m pytest` and make the failing test pass.
-    """
-    raise NotImplementedError(
-        "filter_records() is blank 1 of 2 - implement it in src/process.py"
-    )
-
+    """Keep records whose rating or score is at least min_score."""
+    return [
+        record for record in records
+        if record.get("rating", record.get("score", 0)) >= min_score
+   ]
 
 def summarize(records: list[dict]) -> dict:
     """TODO (blank 2 of 2) - describe the filtered records in one small dict.
@@ -70,6 +55,23 @@ def summarize(records: list[dict]) -> dict:
           error.
         * `max(records, key=...)` and `sum(...) / len(...)` are all you need.
     """
-    raise NotImplementedError(
-        "summarize() is blank 2 of 2 - implement it in src/process.py"
+    if not records: 
+        return {"count": 0, "highest": None, "average": 0.0}
+
+    count = len(records)
+
+    score_key = "rating" if "rating" in records[0] else "score"
+
+    highest = max(records, key=lambda record: record[score_key])
+
+    average = round(
+        sum(record[score_key] for record in records) / count, 1
     )
+
+    return {
+        "count": count,
+        "highest": highest,
+        "average": average
+    }
+
+
