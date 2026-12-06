@@ -32,4 +32,15 @@ No automated test results recorded yet. Local test execution was not completed.
 - Automated tests have not been verified locally.
 - Manual test cases have not yet been executed and recorded.
 - The tool is designed for the course project dataset.
+- ## Manual Test Execution Results
+
+| Test ID | Test Case | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| MT-01 | Load a valid CSV file | The file loads successfully | Not executed | Not tested |
+| MT-02 | Load an invalid file format | An error message is displayed | Not executed | Not tested |
+| MT-03 | Filter records by a valid condition | Only matching records are displayed | Not executed | Not tested |
+| MT-04 | Generate a summary | Correct summary information is displayed | Not executed | Not tested |
+| MT-05 | Export results to CSV | A CSV file is generated | Not executed | Not tested |
+
+**Note:** These manual test cases have not yet been executed. Results must be updated after testing.
 
