@@ -1,78 +1,79 @@
-# \<PROJECT NAME - fill this in\>
+Tabulate vs PrettyTable: Movie Rating Comparison
+A simple Python tool that reads movie information from a CSV file, selects movies rated 8 or higher, and displays the results using Tabulate and PrettyTable.
 
-> One sentence: what does your tool do, and for whom?
-> Example: "Reads a server check list and reports which items need attention."
+Team I · Track: A only
 
-**Team \<letter\>** · \<GitHub usernames\> · Track: **A only** / **A + B** (keep one)
+1. What this tool does
+This project compares two Python libraries, Tabulate and PrettyTable, by displaying the same movie information in two different table styles.
 
-This repository was made for your team from the course template. Everything
-marked `TODO` or `<...>` is yours to replace.
+Stage
 
----
+Description
 
-## 1. What this tool does
+Input
 
-Every project in this course has the same three parts - **input → one processing step → output**:
+data/movies.csv containing movie titles, release years, and ratings
 
-| Stage | In this template | In your project |
-|---|---|---|
-| Input | `data/sample_input.csv` + `config.yaml` | \<what your tool reads\> |
-| Process | `src/process.py` (two functions) | \<the one thing your tool decides or calculates\> |
-| Output | table in the terminal, optional Excel file | \<what your user gets back\> |
+Process
 
-## 2. Run it
+Uses Pandas to read the CSV file and keeps movies with ratings of 8 or higher
 
-**Windows (lab PC): use a cmd terminal.** PowerShell can block `activate` with a
-red error. In VS Code: **Terminal › New Terminal**. In the terminal panel, click
-the arrow next to **+** and choose **Command Prompt**. The prompt must not start
-with `PS`. Does it start with `PS`? Type `cmd` and press Enter.
+Output
 
-Type these in cmd:
+Displays the filtered movies using Tabulate and PrettyTable, followed by a summary
 
-```bat
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+2. Libraries used
+Pandas: Reads movie information from the CSV file.
+Tabulate: Displays movie information in a formatted table.
+PrettyTable: Displays the same information in another table style.
+PyYAML: Reads project settings from config.yaml.
+3. How to run the project
+Open the project folder in VS Code and open a terminal.
+
+Install the required libraries:
+
+python -m pip install -r requirements.txt
+Run the project:
+
 python -m src.main
-```
+Run the tests:
 
-After `.venv\Scripts\activate`, the prompt starts with `(.venv)`. Activate
-`.venv` in every new terminal. A new terminal starts with `.venv` not active.
-
-**macOS / Linux:**
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m src.main
-```
-
-The same run with every option:
-
-```bash
-python -m src.main --input data/sample_input.csv --config config.yaml --excel output/results.xlsx
-```
-
-Right after you clone this repository, the run stops with a message. The message says that the blanks
-are not filled in yet. This is expected. See section 3.
-
-To use a secret (an API key, for example), copy `env.example` to a file named
-`.env`, put the real value there, and read it with `python-dotenv`. `.env` is
-git-ignored; never commit it. See the `python-dotenv` recipe card.
-
-## 3. Your two blanks
-
-Open [`src/process.py`](src/process.py). Two functions raise `NotImplementedError`:
-
-1. `filter_records(records, min_score)` - keep the records worth reporting
-2. `summarize(records)` - count, highest, average
-
-The tests in [`tests/test_process.py`](tests/test_process.py) are the
-specification. Run them:
-
-```bat
 python -m pytest
+4. Example input
+The input file is data/movies.csv.
+
+It contains three columns:
+
+title
+year
+rating
+5. Processing rule
+The program keeps only movies with a rating of 8 or higher.
+
+Movies with ratings below 8 are not included in the output.
+
+6. Expected output
+The program displays:
+
+A movie table using Tabulate.
+The same movie table using PrettyTable.
+A summary showing the number of movies kept, average rating, and highest-rated movie.
+For the current sample data, 5 movies are kept.
+
+7. Testing
+The project tests are run using:
+
+python -m pytest
+The current test result is 3 passed.
+
+8. Team roles
+Project Manager: @pabitatamangbal002-eng
+Developer: @sabita2003
+Documentation:@brinda37-lang
+Reviewer: @brinda37-lang
+9. Project scope
+This project follows Track A only. It demonstrates CSV input, one processing rule, and formatted terminal output using approved libraries.
+
 ```
 
 The first run shows `2 failed, 1 passed`. Your goal: `3 passed`.

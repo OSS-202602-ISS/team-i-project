@@ -1,28 +1,77 @@
-# AI Usage Log
+AI Usage Log
+AI assistance was used by Team I during project development, debugging, testing, and documentation. The following records describe the meaningful uses of AI.
 
-Required if your team used AI - and in this course you are expected to.
-Using AI is allowed and encouraged; **hiding it, or submitting output you cannot
-explain, is not**. Submitting AI output as-is results in a deduction.
+Date
 
-Add one row per meaningful use. Keep it honest and short.
+Who
 
+Tool
 |Date|Who|Tool|What you asked for|What you did with the answer|
 |-|-|-|-|-|
 |2026-MM-DD|<name>|<ChatGPT / Gemini / Copilot / course assistant>|"Explain this pandas KeyError"|Understood the cause, renamed the column myself|
 |2026-12-03 | Brinda Tamang |ChatGPT| "Help me implement filter\_records() and summarize(), understand Python errors, and run the project."|Applied the suggested code, fixed errors with guidance, installed the required packages, ran pytest (3 passed), and tested the project successfully. |
 
-## The rule you are graded on
+What you asked for
 
+What you did with the answer
+
+2026-11-29
+
+BAL PABITA – Project Manager
+
+ChatGPT
+
+“Help us plan the Tabulate vs PrettyTable project and organize the project tasks.”
+
+Prepared the project plan and organized the team tasks.
+
+2026-11-29
+
+TAMANG SABITA – Developer
+
+ChatGPT
+
+“Help us read movie data from a CSV file using Pandas and filter movies rated 8 or higher.”
+
+Used the explanations to implement and understand the project code.
+
+2026-11-29
+
+Team I – Developer
+
+ChatGPT
+
+“Show how to display the same movie data using Tabulate and PrettyTable.”
+
+Used the guidance to implement both table formats and tested the output.
+
+2026-11-29
+
+Team I – Project Team
+
+ChatGPT
+
+“Explain the Python errors and help us fix them.”
+
+Followed the debugging steps and checked that the program worked.
+
+2026-11-29
+
+TAMANG BRINDA– Documentation
+
+ChatGPT
+
+“Help us prepare the README, manual test table, and third-party library information.”
+
+Used the guidance to prepare project documentation.
+
+The rule you are graded on
 For every line in this repository, any team member should be able to answer:
 
-1. What does this line do?
-2. Why is it here instead of some other approach?
-3. How did you check that it actually works?
-
-If the answer to any of these is "the AI wrote it", that code is not finished yet.
-
-## Good prompts to reuse
-
+What does this line do?
+Why is it here instead of some other approach?
+How did you check that it actually works?
+The team must understand and review all submitted code, including AI-assisted work.
 * "Explain this error message line by line: <paste error>"
 * "I want to <goal>. Here is my code: <paste>. What is the smallest change
 that gets me there, and what does that change do?"
