@@ -6,6 +6,10 @@ Date
 Who
 
 Tool
+|Date|Who|Tool|What you asked for|What you did with the answer|
+|-|-|-|-|-|
+|2026-MM-DD|<name>|<ChatGPT / Gemini / Copilot / course assistant>|"Explain this pandas KeyError"|Understood the cause, renamed the column myself|
+|2026-12-03 | Brinda Tamang |ChatGPT| "Help me implement filter\_records() and summarize(), understand Python errors, and run the project."|Applied the suggested code, fixed errors with guidance, installed the required packages, ran pytest (3 passed), and tested the project successfully. |
 
 What you asked for
 
@@ -68,3 +72,8 @@ What does this line do?
 Why is it here instead of some other approach?
 How did you check that it actually works?
 The team must understand and review all submitted code, including AI-assisted work.
+* "Explain this error message line by line: <paste error>"
+* "I want to <goal>. Here is my code: <paste>. What is the smallest change
+that gets me there, and what does that change do?"
+* "Review this function for edge cases I have not handled - do not rewrite it."
+

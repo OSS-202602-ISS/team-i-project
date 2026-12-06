@@ -1,3 +1,4 @@
+
 """The one file your team is expected to change first.
 
 This module holds the *processing step* of the tool:
@@ -35,6 +36,24 @@ def filter_records(records: list[dict], min_score: int) -> list[dict]:
         record for record in records
         if record.get("rating", record.get("score", 0)) >= min_score
    ]
+    """TODO (blank 1 of 2) - keep only the records worth reporting.
+
+    Args:
+        records:   a list of dictionaries, one per input row, e.g.
+                   [{"name": "disk", "score": 92}, {"name": "memory", "score": 41}]
+        min_score: the threshold that comes from config.yaml
+
+    Returns:
+        A new list containing only the records whose "score" is greater than or
+        equal to `min_score`. The original list must not be modified.
+
+    Hints:
+        * A list comprehension is enough: [r for r in records if ...]
+        * `tests/test_process.py` already checks this function - run
+          `python -m pytest` and make the failing test pass.
+    """
+    return [r for r in records if r["score"] >= min_score]
+
 
 def summarize(records: list[dict]) -> dict:
     """TODO (blank 2 of 2) - describe the filtered records in one small dict.
@@ -75,3 +94,18 @@ def summarize(records: list[dict]) -> dict:
     }
 
 
+    if not records:
+        return {
+            "count": 0,
+            "highest": None,
+            "average": 0.0
+        }
+
+    highest = max(records, key=lambda r: r["score"])
+    average = round(sum(r["score"] for r in records) / len(records), 1)
+
+    return {
+        "count": len(records),
+        "highest": highest,
+        "average": average
+    }

@@ -42,10 +42,23 @@ Missing input file
 Not tested yet
 
 Clear message naming the file
+## How to run
+
+```bash
+python -m src.main --input data/movies.csv --config config.yaml
+python -m pytest
+```
 
 Not tested yet
 
 Not tested
+| # | Case | Command / input | Expected | What actually happened | Pass? |
+|---|---|---|---|---|---|
+| 1 | Normal input | `py -m src.main` | Movie table showing records with ratings of 8 or higher | Initially failed because CSV columns did not match the program. Updated CSV headers to `name` and `score` and changed the configuration threshold to 8. Movie table displayed successfully. | Yes |
+| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | Not tested | Not tested |
+| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Not tested | Not tested |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Not tested | Not tested |
+| 5 | Excel output | `--excel output/results.xlsx` | Excel file is created | Not tested | Not tested |
 
 4
 
@@ -78,6 +91,7 @@ Automated tests
 python -m pytest
 
 All tests pass
+Ran `py -m pytest` locally. All automated tests passed.
 
 3 passed
 
@@ -89,3 +103,7 @@ Known limitations
 The project currently uses the sample movie data in data/movies.csv.
 The program filters movies using a rating threshold from config.yaml.
 Missing input and Excel output still need additional testing.
+- Empty and missing input file behavior has not been verified.
+- Excel output has not been manually verified.
+- The tool is designed for the course project dataset.
+- The CSV column names must match the program's expected format.
